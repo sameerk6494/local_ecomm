@@ -1,0 +1,28 @@
+<div class='grid lg:grid-cols-12 sm:grid-cols-1  h-fit gap-2 pt-2'>
+        <div class='grid lg:col-span-2 sm:grid grid-cols-6 border-2 lg:h-140 sm:h-10  content-start '>
+            <div class='border-b h-7 pl-2'><button id="personal" onclick="sm()" class='active:scale-95 cursor-pointer w-full text-left'>Personal Details</button></div>
+            <div class='border-b h-7 pl-2'><button id="history"  onclick="history()" class='active:scale-95 cursor-pointer w-full text-left'>History</button></div>
+            <div class='border-b h-7 pl-2'><button class='active:scale-95 cursor-pointer w-full text-left'>Cart</button></div>
+            <div class='border-b h-7 pl-2'><button class='active:scale-95 cursor-pointer w-full text-left'>Your Payment</button></div>
+            <div class='border-b h-7 pl-2'><button class='active:scale-95 cursor-pointer w-full text-left'>Logout</button></div>
+        </div>
+        <div class='grid col-span-10 border-2 h-140 rounded-sm' id='showbtndata'>
+
+        </div>
+    </div>
+
+
+
+<script src='../js/jqury.js' type='text/javascript'></script>
+<script>
+    $(document).ready(function(e){
+        $('#personal').on('click',function(e){
+            $.ajax({
+                url:'personal.html',
+                type :'POST',
+                success :function(data){
+                    $('#showbtndata').html(data);
+                }
+            });
+        });
+    });</script> 
